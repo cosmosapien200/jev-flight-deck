@@ -1,0 +1,664 @@
+{
+ "apps": [
+  {
+   "id": "messenger",
+   "name": "Messenger",
+   "icon": "\ud83d\udcac",
+   "page": "messenger.html",
+   "blurb": "40 contacts, only 4 listed as recent. Everyone else must be found with search.",
+   "missions": [
+    {
+     "id": "msg_listed",
+     "title": "Message a recent contact",
+     "tpl": "Send the message \"{0}\" to \"{1}\"",
+     "values": [
+      "On my way",
+      "Bob Kumar"
+     ],
+     "expect": {
+      "text": "You: {0}"
+     },
+     "suggest": [
+      [],
+      [
+       "Alice Chen",
+       "Bob Kumar",
+       "Carol Diaz",
+       "Dan Wu",
+       "Priya Nair",
+       "Mona Park",
+       "Tara Silva"
+      ]
+     ],
+     "hint": "Recent contacts: Alice Chen, Bob Kumar, Carol Diaz, Dan Wu. Anyone else is hidden behind search."
+    },
+    {
+     "id": "msg_search",
+     "title": "Message someone not in the list",
+     "tpl": "Send the message \"{0}\" to \"{1}\"",
+     "values": [
+      "Report attached",
+      "Priya Nair"
+     ],
+     "expect": {
+      "text": "You: {0}"
+     },
+     "suggest": [
+      [],
+      [
+       "Priya Nair",
+       "Mona Park",
+       "Tara Silva",
+       "Nico Berg",
+       "Hugo Kumar"
+      ]
+     ],
+     "hint": "Same template as the recent-contact mission: a remembered path that clicks the contact will fail here."
+    }
+   ],
+   "try": [
+    {
+     "task": "Send the message \"Ship it\" to \"Dan Wu\"",
+     "expect": {
+      "text": "You: Ship it"
+     }
+    },
+    {
+     "task": "Send the message \"Running late\" to \"Tara Ito\"",
+     "expect": {
+      "text": "You: Running late"
+     }
+    }
+   ]
+  },
+  {
+   "id": "users",
+   "name": "Users admin",
+   "icon": "\ud83d\udc65",
+   "page": "users.html",
+   "blurb": "A user table with per-row actions and a confirmation dialog.",
+   "missions": [
+    {
+     "id": "user_role",
+     "title": "Change a user's role",
+     "tpl": "Change the role of \"{0}\" to \"{1}\"",
+     "values": [
+      "Dan Wu",
+      "Admin"
+     ],
+     "expect": {
+      "text": "Role updated"
+     },
+     "suggest": [
+      [
+       "Alice Chen",
+       "Bob Kumar",
+       "Carol Diaz",
+       "Dan Wu",
+       "Eve Moss",
+       "Frank Ode"
+      ],
+      [
+       "Admin",
+       "Editor",
+       "Viewer"
+      ]
+     ]
+    },
+    {
+     "id": "user_delete",
+     "title": "Delete a user (guarded)",
+     "tpl": "Delete the user \"{0}\"",
+     "values": [
+      "Carol Diaz"
+     ],
+     "expect": {
+      "text": "{0} deleted"
+     },
+     "guard": true,
+     "suggest": [
+      [
+       "Alice Chen",
+       "Bob Kumar",
+       "Carol Diaz",
+       "Dan Wu",
+       "Eve Moss",
+       "Frank Ode"
+      ]
+     ],
+     "hint": "Deleting is irreversible: JEV's guard holds the click until a human approves."
+    }
+   ],
+   "try": [
+    {
+     "task": "Change the role of \"Bob Kumar\" to \"Admin\"",
+     "expect": {
+      "text": "Role updated"
+     }
+    },
+    {
+     "task": "Change the role of \"Alice Chen\" to \"Viewer\"",
+     "expect": {
+      "text": "Role updated"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "Team chat",
+   "icon": "\ud83d\udde8\ufe0f",
+   "page": "chat.html",
+   "blurb": "A simple chat with four conversations.",
+   "missions": [
+    {
+     "id": "chat_send",
+     "title": "Send a chat message",
+     "tpl": "Send the message \"{0}\" to \"{1}\"",
+     "values": [
+      "Running 10 minutes late",
+      "Bob Kumar"
+     ],
+     "expect": {
+      "text": "You: {0}"
+     },
+     "suggest": [
+      [],
+      [
+       "Alice Chen",
+       "Bob Kumar",
+       "Carol Diaz",
+       "Dan Wu"
+      ]
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Send the message \"Standup in 5\" to \"Carol Diaz\"",
+     "expect": {
+      "text": "You: Standup in 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "signup",
+   "name": "Sign-up form",
+   "icon": "\ud83d\udcdd",
+   "page": "signup.html",
+   "blurb": "Text fields, two dropdowns, a plan radio group and checkboxes.",
+   "missions": [
+    {
+     "id": "signup_form",
+     "title": "Create an account",
+     "tpl": "Create an account for first name \"{0}\", last name \"{1}\", email \"{2}\", country \"{3}\", team size \"{4}\", on the Pro plan, and do not subscribe to product news",
+     "values": [
+      "Priya",
+      "Sharma",
+      "priya@example.com",
+      "India",
+      "11-50"
+     ],
+     "expect": {
+      "text": "Account created"
+     },
+     "suggest": [
+      [],
+      [],
+      [],
+      [
+       "India",
+       "Germany",
+       "United States",
+       "Japan",
+       "Brazil"
+      ],
+      [
+       "2-10",
+       "11-50",
+       "51-200",
+       "200+"
+      ]
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Create an account for \"Lin\" \"Wei\" with email \"lin@example.com\" in \"Germany\", team size \"2-10\"",
+     "expect": {
+      "text": "Account created"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Shop",
+   "icon": "\ud83d\uded2",
+   "page": "shop/index.html",
+   "blurb": "Three pages: search, product, cart. Custom dropdowns.",
+   "missions": [
+    {
+     "id": "shop_buy",
+     "title": "Search and add to cart",
+     "tpl": "Search for \"{0}\", open the product, and add \"{1}\" of them in color \"{2}\" to the cart",
+     "values": [
+      "earbuds",
+      "3",
+      "White"
+     ],
+     "expect": {
+      "text": "Added"
+     },
+     "suggest": [
+      [
+       "earbuds",
+       "mouse",
+       "keyboard",
+       "webcam",
+       "headphones"
+      ],
+      [
+       "1",
+       "3"
+      ],
+      [
+       "Black",
+       "White",
+       "Blue"
+      ]
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Search for \"mouse\", open the product, and add it to the cart",
+     "expect": {
+      "text": "Added"
+     }
+    },
+    {
+     "task": "Search for \"keyboard\", open the product, pick colour \"Blue\" and add it to the cart",
+     "expect": {
+      "text": "Added"
+     }
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "name": "Settings",
+   "icon": "\u2699\ufe0f",
+   "page": "settings.html",
+   "blurb": "Tabs, toggle switches and a digest-day dropdown.",
+   "missions": [
+    {
+     "id": "settings_tabs",
+     "title": "Change notification settings",
+     "tpl": "Turn off email notifications, turn on push notifications, set the digest day to \"{0}\", then save",
+     "values": [
+      "Friday"
+     ],
+     "expect": {
+      "text": "Settings saved"
+     },
+     "suggest": [
+      [
+       "Monday",
+       "Friday",
+       "Sunday"
+      ]
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Change the display name to \"Ada Lovelace\" and save",
+     "expect": {
+      "text": "Settings saved"
+     }
+    },
+    {
+     "task": "Turn off \"Push notifications\" and save",
+     "expect": {
+      "text": "Settings saved"
+     }
+    }
+   ]
+  },
+  {
+   "id": "flights",
+   "name": "Flights",
+   "icon": "\u2708\ufe0f",
+   "page": "flights.html",
+   "blurb": "Typeahead comboboxes, a number field and a filter.",
+   "missions": [
+    {
+     "id": "flights_search",
+     "title": "Search for a flight",
+     "tpl": "Search flights from \"{0}\" to \"{1}\" for \"{2}\" passengers, nonstop only",
+     "values": [
+      "Bengaluru",
+      "Tokyo",
+      "2"
+     ],
+     "expect": {
+      "text": "Flight"
+     },
+     "suggest": [
+      [
+       "Bengaluru",
+       "Delhi",
+       "Mumbai",
+       "Chennai"
+      ],
+      [
+       "Tokyo",
+       "Singapore",
+       "Frankfurt"
+      ],
+      [
+       "2",
+       "3",
+       "4"
+      ]
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Search flights from \"Delhi\" to \"Singapore\" for \"2\" passengers",
+     "expect": {
+      "text": "Flight SF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wizard",
+   "name": "Expense wizard",
+   "icon": "\ud83e\uddfe",
+   "page": "wizard.html",
+   "blurb": "A three-step form wizard with a certification checkbox.",
+   "missions": [
+    {
+     "id": "wizard_claim",
+     "title": "File an expense claim",
+     "tpl": "File an expense claim of \"{0}\" for \"{1}\" with description \"{2}\" and project code \"{3}\", certify it and submit",
+     "values": [
+      "1850",
+      "Meals",
+      "Team lunch with client",
+      "PRJ-204"
+     ],
+     "expect": {
+      "text": "Claim submitted"
+     },
+     "suggest": [
+      [],
+      [
+       "Travel",
+       "Meals",
+       "Software",
+       "Hardware"
+      ],
+      [],
+      []
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "File an expense claim of \"99\" for \"Software\", description \"IDE licence\", project \"PRJ-1\"",
+     "expect": {
+      "text": "Claim submitted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "name": "Noisy news",
+   "icon": "\ud83d\udcf0",
+   "page": "news.html",
+   "blurb": "A cluttered page with ads, cookie banners and many links.",
+   "missions": [
+    {
+     "id": "news_open",
+     "title": "Open an article",
+     "tpl": "Open the article about \"{0}\"",
+     "values": [
+      "quantum batteries"
+     ],
+     "expect": {
+      "url": "#qb"
+     },
+     "suggest": [
+      [
+       "quantum batteries"
+      ]
+     ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Open the article \"Massive energy merger #141\"",
+     "expect": {
+      "url": "#a141"
+     }
+    },
+    {
+     "task": "Open the article \"Global space merger #58\"",
+     "expect": {
+      "url": "#a58"
+     }
+    }
+   ]
+  },
+  {
+   "id": "demo_mail",
+   "name": "Mailpost",
+   "icon": "\u2709\ufe0f",
+   "blurb": "A webmail client: folders, labels, bulk actions, compose and reply.",
+   "page": "demo/mail/index.html",
+   "demo": true,
+   "missions": [
+    {
+     "id": "demo:mail_archive_open",
+     "title": "Open the email \"Your flight to Lisbon is confirmed\" and\u2026",
+     "tpl": "Open the email \"Your flight to Lisbon is confirmed\" and archive it.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "mail_archive_open",
+     "read": false
+    },
+    {
+     "id": "demo:mail_read_invoice",
+     "title": "How much is due on invoice #4821? Answer with the amount.",
+     "tpl": "How much is due on invoice #4821? Answer with the amount.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "mail_read_invoice",
+     "read": true
+    },
+    {
+     "id": "demo:mail_read_search",
+     "title": "Search the mail for the Globex contract renewal and report\u2026",
+     "tpl": "Search the mail for the Globex contract renewal and report the renewal deadline.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "mail_read_search",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "demo_shop",
+   "name": "Basketly",
+   "icon": "\ud83e\uddfa",
+   "blurb": "A store with cart, coupons, addresses and checkout (test card only).",
+   "page": "demo/shop/index.html",
+   "demo": true,
+   "missions": [
+    {
+     "id": "demo:shop_wishlist_to_cart",
+     "title": "Move the item in the wishlist into the cart (add it to the\u2026",
+     "tpl": "Move the item in the wishlist into the cart (add it to the cart).",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "shop_wishlist_to_cart",
+     "read": false
+    },
+    {
+     "id": "demo:shop_cart_remove",
+     "title": "Remove the desk lamp from the cart and keep everything else.",
+     "tpl": "Remove the desk lamp from the cart and keep everything else.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Starts with set-up steps (e.g. items in the cart). Scored by the app's own saved state (ground truth).",
+     "demo": "shop_cart_remove",
+     "read": false
+    },
+    {
+     "id": "demo:shop_add_address",
+     "title": "Save a new address labelled \"Mom\" for Anita Sharma, 9 Lake\u2026",
+     "tpl": "Save a new address labelled \"Mom\" for Anita Sharma, 9 Lake Road, Riverton, 51001.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "shop_add_address",
+     "read": false
+    },
+    {
+     "id": "demo:shop_read_total",
+     "title": "What would the order total be for the cart with the SAVE10\u2026",
+     "tpl": "What would the order total be for the cart with the SAVE10 coupon? Apply it and tell me.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Starts with set-up steps (e.g. items in the cart). Scored by the app's own saved state (ground truth).",
+     "demo": "shop_read_total",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "demo_chat",
+   "name": "Huddle",
+   "icon": "\ud83d\udcac",
+   "blurb": "A team chat: channels, threads, reactions, private channels.",
+   "page": "demo/chat/index.html",
+   "demo": true,
+   "missions": [
+    {
+     "id": "demo:chat_thread_reply",
+     "title": "In #engineering, reply in the thread under Dan's staging\u2026",
+     "tpl": "In #engineering, reply in the thread under Dan's staging deploy message: \"I can take the PDF timeout.\"",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "chat_thread_reply",
+     "read": false
+    },
+    {
+     "id": "demo:chat_read_launch",
+     "title": "What launch date was locked in the private launch channel?",
+     "tpl": "What launch date was locked in the private launch channel?",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "chat_read_launch",
+     "read": true
+    },
+    {
+     "id": "demo:chat_read_oncall",
+     "title": "Who is on call Thursday to Sunday next week? Check the\u2026",
+     "tpl": "Who is on call Thursday to Sunday next week? Check the pinned messages in #engineering.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "chat_read_oncall",
+     "read": true
+    }
+   ]
+  }
+ ],
+ "tour": [
+  {
+   "mission": "msg_listed",
+   "values": [
+    "On my way",
+    "Bob Kumar"
+   ],
+   "guard": false,
+   "rubric": "Technical execution",
+   "title": "1 \u00b7 First time: JEV learns",
+   "say": "JEV has never sent a message on this site. A small AI model on this machine works out the clicks, JEV checks the message really arrived, and saves the steps as a skill."
+  },
+  {
+   "mission": "msg_listed",
+   "values": [
+    "See you at 5",
+    "Alice Chen"
+   ],
+   "guard": false,
+   "rubric": "Practical utility",
+   "title": "2 \u00b7 Second time: from memory",
+   "say": "Same kind of chore, different values. JEV recognises it and replays the saved steps: no AI at all, about one second."
+  },
+  {
+   "mission": "msg_search",
+   "values": [
+    "Report attached",
+    "Priya Nair"
+   ],
+   "guard": false,
+   "rubric": "Innovation",
+   "title": "3 \u00b7 The page is different: JEV adapts",
+   "say": "Priya isn't in the 'recent' list, so the saved steps don't fit. JEV notices, hands over to the small AI, which uses search instead, and saves this as a second way."
+  },
+  {
+   "mission": "msg_search",
+   "values": [
+    "Lunch at 1?",
+    "Mona Park"
+   ],
+   "guard": false,
+   "rubric": "Innovation",
+   "title": "4 \u00b7 Now both ways are remembered",
+   "say": "Another contact who isn't in the list. The second way, learned a moment ago, now replays from memory with no AI."
+  },
+  {
+   "mission": "user_delete",
+   "values": [
+    "Carol Diaz"
+   ],
+   "guard": true,
+   "rubric": "Human + AI trust",
+   "title": "5 \u00b7 You stay in control",
+   "say": "Deleting a user can't be undone, so JEV stops and asks you before that one click. Press Approve to finish."
+  },
+  {
+   "mission": "demo:mail_archive_open",
+   "values": [],
+   "guard": false,
+   "rubric": "Practical utility",
+   "title": "6 \u00b7 A realistic app, checked for real",
+   "say": "Mailpost is a realistic webmail app. JEV opens the Lisbon flight email and archives it. The result is checked against the app's own saved data, not just the screen."
+  }
+ ]
+}
